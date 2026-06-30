@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ada Sterling</title>
+<style>
+  /* ============================================================
+     "minimal" — Classic Professional, recruiter-safe.
+     Light paper, dark ink, elegant system serif, single column.
+     Self-contained: system font stacks only, no network assets.
+     ============================================================ */
+
+  :root {
+    --paper:      #fbfbf9;
+    --ink:        #1c1b19;
+    --ink-soft:   #44423d;
+    --ink-muted:  #6b6862;
+    --ink-faint:  #8d8a83;
+    --rule:       #d9d6cf;
+    --rule-soft:  #e9e6df;
+    --link:       #5a5346;
+    --link-hover: #2a2620;
+    --tag-bg:     #f1efe8;
+    --tag-ink:    #5b574e;
+
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", "Songti SC", serif;
+    --sans:  -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+
+    --measure: 720px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a {
+    color: var(--link);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    transition: color .15s ease, border-color .15s ease;
+  }
+  a:hover {
+    color: var(--link-hover);
+    border-bottom-color: var(--ink-muted);
+  }
+
+  /* ---------- Page frame ---------- */
+  .resume {
+    display: block;
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 72px 32px 96px;
+  }
+
+  /* ---------- Header ---------- */
+  .r-header {
+    text-align: center;
+    padding-bottom: 30px;
+    margin-bottom: 38px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .r-name {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2rem, 7vw, 2.85rem);
+    line-height: 1.08;
+    letter-spacing: 0.01em;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .r-title {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.02rem, 3.2vw, 1.2rem);
+    color: var(--ink-soft);
+    margin: 10px 0 0;
+  }
+
+  .r-contact {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px 16px;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+
+  .r-contact-item {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+  }
+
+  /* middot delimiter living in the flex gap — wraps cleanly without a
+     leading divider stranded at the start of a wrapped line */
+  .r-contact-item + .r-contact-item::before {
+    content: "\00B7";
+    margin-right: 16px;
+    color: var(--ink-faint);
+  }
+
+  .r-contact-item a {
+    border-bottom-color: transparent;
+    color: var(--ink-muted);
+  }
+  .r-contact-item a:hover {
+    color: var(--ink);
+    border-bottom-color: var(--rule);
+  }
+
+  .r-summary {
+    max-width: 58ch;
+    margin: 26px auto 0;
+    font-family: var(--serif);
+    font-size: 1.04rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+
+  /* ---------- Sections ---------- */
+  .r-section {
+    margin-top: 40px;
+  }
+  .r-section:first-of-type {
+    margin-top: 0;
+  }
+
+  .r-section-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--ink-muted);
+    margin: 0 0 22px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .r-items {
+    display: block;
+  }
+
+  /* ---------- Generic item ---------- */
+  .r-item {
+    margin-bottom: 26px;
+  }
+  .r-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .r-item-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "title meta"
+      "org   meta";
+    align-items: baseline;
+    column-gap: 16px;
+    margin-bottom: 7px;
+  }
+
+  .r-item-title {
+    grid-area: title;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.12rem;
+    line-height: 1.3;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .r-item-org {
+    grid-area: org;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    font-family: var(--serif);
+  }
+
+  .r-item-meta {
+    grid-area: meta;
+    text-align: right;
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  /* ---------- Bullets (experience) ---------- */
+  .r-bullets {
+    margin: 9px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .r-bullets li {
+    position: relative;
+    padding-left: 19px;
+    margin-bottom: 6px;
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+  .r-bullets li:last-child {
+    margin-bottom: 0;
+  }
+  .r-bullets li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.62em;
+    width: 5px;
+    height: 5px;
+    background: var(--ink-faint);
+    border-radius: 50%;
+  }
+
+  /* ---------- Details paragraph (education / projects) ---------- */
+  .r-item-details {
+    margin: 6px 0 0;
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+
+  /* ---------- Projects ---------- */
+  .r-project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 32px;
+  }
+  .r-project {
+    margin-bottom: 0;
+  }
+  .r-project .r-item-title {
+    font-size: 1.05rem;
+    margin-bottom: 3px;
+  }
+
+  .r-tags {
+    list-style: none;
+    margin: 11px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .r-tag {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--tag-ink);
+    background: var(--tag-bg);
+    border: 1px solid var(--rule-soft);
+    padding: 3px 9px;
+    border-radius: 2px;
+    line-height: 1.4;
+  }
+
+  /* ---------- Skills ---------- */
+  .r-skill-groups {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .r-skill-group {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 6px 20px;
+    align-items: baseline;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .r-skill-group:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .r-skill-group-name {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+  }
+
+  .r-skill-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    font-size: 0.94rem;
+    color: var(--ink-soft);
+  }
+  .r-skill {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+  }
+  /* middot delimiter that sits in the gap and never dangles at a
+     wrapped line start, unlike an absolutely-positioned separator */
+  .r-skill + .r-skill::before {
+    content: "\00B7";
+    margin-right: 14px;
+    color: var(--ink-faint);
+  }
+
+  /* flat skill list fallback (no groups) */
+  .r-skill-flat {
+    gap: 8px 0;
+  }
+
+  /* ============================================================
+     Responsive
+     ============================================================ */
+  @media (max-width: 600px) {
+    .resume {
+      padding: 44px 20px 64px;
+    }
+    .r-item-head {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "title"
+        "org"
+        "meta";
+      row-gap: 2px;
+    }
+    .r-item-meta {
+      text-align: left;
+      margin-top: 2px;
+    }
+    .r-project-grid {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    .r-skill-group {
+      grid-template-columns: 1fr;
+      gap: 5px;
+    }
+    .r-contact {
+      gap: 4px 12px;
+    }
+    .r-contact-item + .r-contact-item::before {
+      margin-right: 12px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    body { font-size: 15px; }
+    .resume { padding: 36px 16px 52px; }
+  }
+
+  /* ============================================================
+     Print — clean single-page output
+     ============================================================ */
+  @media print {
+    :root {
+      --paper: #fff;
+      --ink: #000;
+      --ink-soft: #1a1a1a;
+      --ink-muted: #333;
+      --ink-faint: #444;
+      --rule: #bbb;
+      --rule-soft: #ddd;
+      --link: #000;
+    }
+    html, body {
+      background: #fff;
+      font-size: 10.5pt;
+      line-height: 1.4;
+    }
+    .resume {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+    a {
+      border-bottom: none;
+      color: #000;
+    }
+    .r-header {
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .r-summary { margin-top: 14px; }
+    .r-section { margin-top: 20px; }
+    .r-section-title { margin-bottom: 12px; }
+    .r-item { margin-bottom: 14px; }
+    .r-bullets li { margin-bottom: 3px; }
+    .r-project-grid { gap: 14px 28px; }
+    .r-tag {
+      background: transparent;
+      border-color: #ccc;
+    }
+    /* avoid awkward breaks */
+    .r-section, .r-item, .r-skill-group { break-inside: avoid; page-break-inside: avoid; }
+    .r-section-title { break-after: avoid; page-break-after: avoid; }
+    .r-item-title { break-after: avoid; page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<main class="resume"><header class="r-header"><h1 class="r-name">Ada Sterling</h1><p class="r-title">Senior Backend Engineer</p><ul class="r-contact"><li class="r-contact-item r-email"><a href="mailto:ada@adasterling.dev" target="_blank" rel="noopener">ada@adasterling.dev</a></li><li class="r-contact-item r-location">Berlin, Germany</li><li class="r-contact-item r-website"><a href="https://adasterling.dev" target="_blank" rel="noopener">adasterling.dev</a></li><li class="r-contact-item r-link"><a href="https://github.com/adasterling" target="_blank" rel="noopener">GitHub</a></li><li class="r-contact-item r-link"><a href="https://linkedin.com/in/adasterling" target="_blank" rel="noopener">LinkedIn</a></li></ul><p class="r-summary">Backend engineer with 9 years building high-throughput payment and data systems. I care about correctness, observability, and small interfaces that are hard to misuse.</p></header><section class="r-section r-experience"><h2 class="r-section-title">Experience</h2><div class="r-items"><article class="r-item r-exp"><div class="r-item-head"><h3 class="r-item-title">Staff Engineer</h3><span class="r-item-org">Helio Payments</span><span class="r-item-meta">2021 – Present · Berlin</span></div><ul class="r-bullets"><li>Led the rewrite of the ledger service to event-sourcing, cutting reconciliation incidents by 80%.</li><li>Owned the move to gRPC + protobuf across 14 services; p99 latency dropped from 410ms to 90ms.</li><li>Mentored 6 engineers; established the team&#x27;s design-review and on-call practices.</li></ul></article><article class="r-item r-exp"><div class="r-item-head"><h3 class="r-item-title">Senior Software Engineer</h3><span class="r-item-org">Mapline</span><span class="r-item-meta">2017 – 2021 · Munich</span></div><ul class="r-bullets"><li>Built the real-time routing pipeline serving 12M requests/day on Kafka + Go.</li><li>Introduced contract tests that caught 90% of breaking API changes before release.</li></ul></article><article class="r-item r-exp"><div class="r-item-head"><h3 class="r-item-title">Software Engineer</h3><span class="r-item-org">Nimbus Labs</span><span class="r-item-meta">2015 – 2017 · Remote</span></div><ul class="r-bullets"><li>Shipped the billing API and a self-serve dashboard used by 3,000+ customers.</li></ul></article></div></section><section class="r-section r-projects"><h2 class="r-section-title">Projects</h2><div class="r-items r-project-grid"><article class="r-item r-project"><h3 class="r-item-title"><a href="https://github.com/adasterling/ledgerkit" target="_blank" rel="noopener">ledgerkit</a></h3><p class="r-item-details">An open-source double-entry ledger library in Rust. 2.1k stars.</p><ul class="r-tags"><li class="r-tag">Rust</li><li class="r-tag">fintech</li><li class="r-tag">OSS</li></ul></article><article class="r-item r-project"><h3 class="r-item-title"><a href="https://github.com/adasterling/obswatch" target="_blank" rel="noopener">obswatch</a></h3><p class="r-item-details">Lightweight OpenTelemetry trace explorer for local dev.</p><ul class="r-tags"><li class="r-tag">Go</li><li class="r-tag">observability</li></ul></article></div></section><section class="r-section r-education"><h2 class="r-section-title">Education</h2><div class="r-items"><article class="r-item r-edu"><div class="r-item-head"><h3 class="r-item-title">M.Sc. Computer Science</h3><span class="r-item-org">TU München</span><span class="r-item-meta">2013 – 2015 · Munich</span></div><p class="r-item-details">Distributed systems focus. Thesis on consensus under partial synchrony.</p></article></div></section><section class="r-section r-skills"><h2 class="r-section-title">Skills</h2><div class="r-skill-groups"><div class="r-skill-group"><span class="r-skill-group-name">Languages</span><ul class="r-skill-list"><li class="r-skill">Go</li><li class="r-skill">Rust</li><li class="r-skill">Python</li><li class="r-skill">TypeScript</li><li class="r-skill">SQL</li></ul></div><div class="r-skill-group"><span class="r-skill-group-name">Infrastructure</span><ul class="r-skill-list"><li class="r-skill">Kafka</li><li class="r-skill">PostgreSQL</li><li class="r-skill">Kubernetes</li><li class="r-skill">gRPC</li><li class="r-skill">Terraform</li></ul></div><div class="r-skill-group"><span class="r-skill-group-name">Practices</span><ul class="r-skill-list"><li class="r-skill">Event sourcing</li><li class="r-skill">Observability</li><li class="r-skill">Contract testing</li></ul></div></div></section></main>
+</body>
+</html>
